@@ -28,7 +28,39 @@ function invocacionInfinita () {
 * **2.2.** Investiga en internet sobre el término **"Callback Hell"** o **"Pyramid of Doom"**. Pega un ejemplo de código que lo ilustre y explica por qué esa estructura es problemática para la legibilidad y el mantenimiento del código a largo plazo.
 
 **[ESPACIO PARA TU RESPUESTA 2]**
+2.1. Un callback es una función que se pasa a otra con la intenicón de que sea ejecutada después una vez que la función principal haya terminado su respectiva tarea o al ocurrir un evento específico para continuar con el proceso; en el proceso asíncrono (operaciones que tardan tiempo, como leer un archivo o con un timeout) los callbacks se usan principalmente para manejar la respuesta del programa (que se ejecute el código después que la operación asíncrona se haya completado) y garantizar el orden (asegurar que las operaciones sea el correcto).
 
+2.2. Ambos términos se usan para describir el fenómeno en el que se anidan múltiples callbackstípicamente para manejar una serie de operaciones asíncronas secuenciales. Esta estructura crea un código que se va indentando hacia la derecha de manera excesiva, asemejándose a una pirámide invertida.
+
+Ejemplo: 
+function paso1(callback) {
+  setTimeout(() => {
+    console.log('Paso 1 completado.');
+    callback(null, 'Resultado del Paso 1');
+  }, 1000);
+}
+
+function paso2(data, callback) {
+  setTimeout(() => {
+    console.log('Paso 2 completado con:', data);
+    callback(null, 'Resultado del Paso 2');
+  }, 500);
+}
+
+function paso3(data, callback) {
+  setTimeout(() => {
+    console.log('Paso 3 completado con:', data);
+    callback(null, 'Resultado Final');
+  }, 300);
+}
+
+Problemas con esta estructura:
+
+Legibilidad (La Pirámide): La anidación profunda hace que el código sea muy difícil de leer y seguir. La lógica de negocio queda oculta tras los muchos niveles de funciones anidadas.
+
+Mantenimiento y Modificación: Si necesitas insertar un nuevo paso entre paso1 y pas2, o cambiar el manejo de errores, tienes que deshacer y rehacer múltiples capas de anidación, lo cual es propenso a errores y lleva mucho tiempo.
+
+Manejo de Errores Deficiente: El patrón de manejo de errores se vuelve repetitivo y engorroso. Tienes que verificar if (error) en cada nivel, lo que dispersa la lógica de manejo de errores y dificulta el debug (depuración).
 ---
 
 ### Pregunta 3: El Mundo de las APIs 
