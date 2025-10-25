@@ -78,6 +78,48 @@ Manejo de Errores Deficiente: El patrón de manejo de errores se vuelve repetiti
 
 **[ESPACIO PARA TU RESPUESTA 3]**
 
+3.1. Una API, por sus siglas Interfaz de Programación de Aplicaciones es un conjunto de reglas que permite que dos programas distintos se comuniquen entre si, definiendo as acciones que se pueden pedir, como se deben enviar esas solicitudes y el formato en el que se recibe la información a cambio, permite que por ejemplo una aplicación obtenga información o ejecute acciones de otra sin acceder directamente a su código interno, las API´s también permiten que distintos sistemas sean compatibles entre sí.
+
+3.2. API rest es un principio para diseñar API´s usando HTTP de manera sencilla, entre sus características principales están: Recursos (URLs), verbos HTTP (GET, POST, PATCH, PUT, DELEETE), representaciones, códigoa de estado HTTP (indicar éxito o error)
+
+3.3 Un endpoint es una ruta específica dentro de la API a la que se le hace la petición dentro de la url. 
+
+en https://rickandmortyapi.com/api/character/2 el endpoint es la parte de /api/character/2 y se esperaría la información del personaje con id 2.
+
+3.4 Postman y/o Thunder client son herramientas que permiten probar y depurar APIs sin tener que escribir código: Construir peticiones (GET, POST, headers, body). Ver la respuesta (status, headers, body JSON), repetir pruebas, crear colecciones de endpoints, autenticar peticiones (tokens), muy útiles durante el desarrollo y testing de APIs.
+
+3.5. 100–199 (Informativos): Indican que la petición fue recibida y se continúa procesando.
+
+Ejemplo: 100 Continue — el cliente puede continuar con la petición (usado en transferencias grandes).
+
+200–299 (Éxito): La petición fue recibida, entendida y aceptada con éxito.
+
+Ejemplo: 200 OK — la petición GET devolvió datos correctamente.
+
+Ejemplo: 201 Created — POST que crea un recurso nuevo.
+
+300–399 (Redirecciones): Indican que se requiere otra acción (normalmente una redirección).
+
+Ejemplo: 301 Moved Permanently — recurso movido permanentemente a otra URL.
+
+Ejemplo: 302 Found — redirección temporal.
+
+400–499 (Errores del cliente): La petición contiene un error o no está autorizada.
+
+Ejemplo: 400 Bad Request — la petición es inválida (payload mal formado).
+
+Ejemplo: 401 Unauthorized — falta autenticación o token inválido.
+
+Ejemplo: 403 Forbidden — autenticación válida pero no tiene permiso.
+
+Ejemplo: 404 Not Found — el recurso solicitado no existe.
+
+500–599 (Errores del servidor): El servidor falló al procesar una petición válida.
+
+Ejemplo: 500 Internal Server Error — error genérico en el servidor.
+
+Ejemplo: 503 Service Unavailable — servicio temporalmente no disponible (mantenimiento, sobrecarga).
+
 ---
 
 ### Pregunta 4: Las Promesas (La solución elegante)
