@@ -165,3 +165,74 @@ Garantía: Es útil para tareas como ocultar un spinner de carga o liberar recur
 * **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
 
 **[ESPACIO PARA TU RESPUESTA 5]**
+
+La palabra clave async se utiliza para declarar una función como asíncrona. La principal característica de una función async es que siempre devuelve una Promesa, incluso si el valor de retorno parece ser sincrónico. Esto "envuelve" automáticamente el valor de retorno en una Promise.resolve().
+
+La palabra clave await (solo se puede usar dentro de una función async) se utiliza para pausar la ejecución de esa función async hasta que la Promesa que le sigue se haya resuelto (fulfilled o rejected). Una vez resuelta, await devuelve el valor de éxito de la Promesa.
+
+Solucionan/mejoran: 
+async/await viene a solucionar o mejorar la lectura y la sintaxis del código asíncrono, haciendo que parezca y se comporte como código síncrono (de arriba abajo), lo cual es inherentemente más fácil para el cerebro humano.
+
+Mientras que con .then() y .catch() se sigue trabajando con callbacks anidados y funciones encadenadas, async/await permite utilizar estructuras de control familiares como try...catch para manejar errores y asignar los resultados directamente a variables, logrando un código mucho más limpio, lineal y fácil de depurar que las cadenas de Promesas.
+
+5.2. Esta afirmación significa que async/await no es una nueva característica fundamental de la asincronía en JavaScript; es solo una mejora en la forma de escribir el código asíncrono, en esencia, el motor de JavaScript traduce internamente el código escrito con async/await a su equivalente en cadenas de Promesas .then(); el propósito de este, es hacer que el código asíncrono sea más fácil de leer y mantener, ya que permite escribirlo con una sintaxis similar al código síncrono (de arriba abajo), ocultando la complejidad del encadenamiento manual de Promesas.
+
+5.3. Profe, no había numeral 4.3. pero consulté un código que pudiera usar el async/wait: 
+
+function paso1Async() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      console.log('Paso 1 completado.');
+      resolve('Resultado del Paso 1');
+    }, 1000);
+  });
+}
+
+function paso2Async(data) {
+  // Simulación de un error en el paso 2
+  const deberiaFallar = false; 
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (deberiaFallar) {
+        reject(new Error('¡Error intencional en el Paso 2!'));
+      } else {
+        console.log('Paso 2 completado con:', data);
+        resolve('Resultado del Paso 2');
+      }
+    }, 500);
+  });
+}
+
+function paso3Async(data) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      console.log('Paso 3 completado con:', data);
+      resolve('Resultado Final Exitoso');
+    }, 300);
+  });
+}
+
+async function ejecutarFlujoAsync() {
+  console.log('Iniciando el flujo asíncrono con async/await...');
+  
+  try {
+    
+    const resultado1 = await paso1Async(); 
+    
+    
+    const resultado2 = await paso2Async(resultado1); 
+    
+   
+    const resultado3 = await paso3Async(resultado2); 
+    
+    
+    console.log('✅ Flujo exitoso. Resultado Final:', resultado3);
+    
+  } catch (error) {
+    
+    console.error('❌ Un error detuvo el flujo:', error.message);
+  } finally {
+    
+    console.log('➡️ Proceso de limpieza finalizado.');
+  }
+}
