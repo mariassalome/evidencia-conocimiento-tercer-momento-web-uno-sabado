@@ -128,7 +128,34 @@ Ejemplo: 503 Service Unavailable — servicio temporalmente no disponible (mante
 * **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
 
 **[ESPACIO PARA TU RESPUESTA 4]**
+4.1. Una promesa es un objeto en JavaScript que representa el resultado eventual de un éxito o fracaso de una operación asíncrona, en lugar de ejecutar un callback la promesa da una garantía de que la operación asíncrona evetulment terminará y producidrá un valor o mostrará una razón por a cual no se ejecut una acción. los tres estados posibles son: 
 
+Pending: estado inicial. La operación asíncrona aún no ha finalizado. La Promesa está "en el aire", esperando.
+
+Fulfilled: La operación asíncrona finalizó con éxito. La Promesa ha cumplido su objetivo y tiene un valor resultante y transiciona, es decir, pasa de pending a fulfilled al llamar a la función resolve().
+
+Rejected: La operación asíncrona finalizó con un error, la Promesa no pudo cumplir su objetivo y tiene una razón (el error) de por qué falló, pasa de pending a rejected al llamar a la función reject().
+
+4.2. Las Promesas resuelven el "Callback Hell" mediante el concepto de encadenamiento de Promesas, en lugar de anidar funciones horizontalmente hacia la derecha, las Promesas permiten encadenar operaciones asíncronas verticalmente, manteniendo el código plano y mucho más legible, esto se logra porque el método .then() siempre devuelve una nueva Promesa, permitiendo que el siguiente .then() se adjunte a esta nueva Promesa, y así sucesivamente.
+Papel de los métodos de manejo de Promesas:
+
+.then(onFulfilled, onRejected):
+
+Propósito: Se utiliza para manejar el caso de éxito (onFulfilled) de la Promesa (cuando pasa a estado fulfilled). Recibe el valor resultante.
+
+Cadena de valor: El valor devuelto dentro de un .then() se convierte en el valor de éxito para el siguiente .then() en la cadena. Si se lanza un error dentro del .then(), la cadena pasa a ser manejada por el primer .catch().
+
+.catch(onRejected):
+
+Propósito: Se utiliza para manejar el caso de error (onRejected) de la Promesa (cuando pasa a estado rejected). Recibe la razón del error.
+
+Flujo de errores: Permite centralizar el manejo de errores. Si cualquier promesa en la cadena falla, la ejecución salta a la función .catch() más cercana, evitando tener que revisar if (error) en cada paso (como en el Callback Hell).
+
+.finally(onSettled):
+
+Propósito: Ejecuta un código de limpieza o finalización independientemente de si la Promesa fue fulfilled o rejected.
+
+Garantía: Es útil para tareas como ocultar un spinner de carga o liberar recursos, ya que sabes que se ejecutará siempre, después de que la Promesa esté "settled".
 ---
 
 ### Pregunta 5: Async/Await (Azúcar sintáctico)
